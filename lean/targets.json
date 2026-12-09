@@ -24,6 +24,30 @@
           "value": "差分谱给出遍历所有有序输入、输出差分对时，差分方程各个解数出现的确切次数。定理 8.7 给出了这个范围内的最大纤维大小。"
         }
       },
+      "review": {
+        "boundary_cases": "The domain begins at m=3 and contains every later odd degree. Zero is included for x and b and excluded for a. The count at k=0 concerns empty fibers.",
+        "correspondence": {
+          "conclusion": "The target asserts the exact multiplicities for 2, 4 and 0 and a zero multiplicity for each other nonnegative fiber size.",
+          "correspondence": "The paper’s finite field of order q is unique up to isomorphism. These maps preserve every operation, the allowed input differences and the cardinalities in the frozen definitions.",
+          "definitions": "Section 1 fixes the inverse at zero and the difference equation. Fˣ × F, calderiniFiberSize and calderiniMultiplicity express the ordered-pair sample space and the two counts.",
+          "hypotheses": "The target binds any finite field of cardinality q=2^m, with m natural, odd and at least three. Its typeclass instances implement the field and finite counting.",
+          "reviewer": "site-review-4KG95gDsB2Lt9yZdDVSnOc1cbwEur0Aam2K31y68bX8",
+          "scope": "The proposition covers the spectrum of the coefficient-one function f₁. The closing request in Question (5) to determine nonlinearity is a distinct subquestion.",
+          "source_statement": "Remark 8.10 of arXiv:2612.04615v1 gives three multiplicity formulas and conjectures them for every odd m≥3. The first request in Section 10.1 Question (5) asks for their proof."
+        },
+        "dependencies": "The target uses the specified Mathlib finite-field and field operations. Section 1 pairing and Theorem 8.7 justify the spectral support in the paper, and the fixed TrureTuring theorem gives all exact counts.",
+        "domains": "F is a field with 2^m elements, a ranges over Fˣ, b and x range over F, and m and k are natural numbers.",
+        "evidence": {
+          "audit_sha256": "02a9681f6e65b0708a1f14b9a8764f9d33b72d63f03d947ffc7a8c40a8cb951f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c21d1890db1268424584d8c57ba2fb7c40bdad00460ad568bbc0beb65d049b5d"
+        },
+        "nonvacuity": "Finite fields of order 2^m exist for every admissible m, including eight elements at m=3. The difference pair domain has (2^m−1)2^m elements.",
+        "preparer": "site-publication-1173e070d51ff79aaecd3537da48a07d8c874e81",
+        "reviewer": "site-review-4KG95gDsB2Lt9yZdDVSnOc1cbwEur0Aam2K31y68bX8",
+        "source_sha256": "d013556cbce7c70d748e32e1a0fed7d86ecebab261c7da5b8e9f9ef46ab725f0",
+        "target_digest": "b87b02a96e67eb5b0d7ffe9ee70dfb1b5b5453e4cdea7397390ae24db611c96f"
+      },
       "source": {
         "authors": [
           "Marco Calderini"
@@ -34,7 +58,7 @@
         "revision": "1173e070d51ff79aaecd3537da48a07d8c874e81",
         "sha256": "d013556cbce7c70d748e32e1a0fed7d86ecebab261c7da5b8e9f9ef46ab725f0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b87b02a96e67eb5b0d7ffe9ee70dfb1b5b5453e4cdea7397390ae24db611c96f"
     }
   }
