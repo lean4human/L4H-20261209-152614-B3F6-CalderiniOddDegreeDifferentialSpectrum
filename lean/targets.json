@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-152614-B3F6-CalderiniOddDegreeDifferentialSpectrum",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that for every such $m$ and $F$ the differential spectrum satisfies\n\n$$\n\\omega_2=2^{2m-2},\\qquad\n\\omega_4=2^{m-2}(2^{m-1}-1),\\qquad\n\\omega_0=(q-1)q-\\omega_2-\\omega_4.\n$$\n\nFor every nonnegative integer $k\\notin\\{0,2,4\\}$, prove that $\\omega_k=0$.",
+          "title": "Calderini’s conjecture on the differential spectrum of inverse plus fifth power in odd degree",
+          "value": "The spectrum gives the exact frequency of each number of solutions to the derivative equation across all ordered input and output difference pairs. Theorem 8.7 gives the maximum fiber size in this range."
+        },
+        "zh": {
+          "statement": "证明对每个这样的 $m$ 和 $F$，差分谱满足\n\n$$\n\\omega_2=2^{2m-2},\\qquad\n\\omega_4=2^{m-2}(2^{m-1}-1),\\qquad\n\\omega_0=(q-1)q-\\omega_2-\\omega_4.\n$$\n\n并证明对每个满足 $k\\notin\\{0,2,4\\}$ 的非负整数 $k$，都有 $\\omega_k=0$。",
+          "title": "Calderini 关于奇数扩张次数下逆函数加五次幂差分谱的猜想",
+          "value": "差分谱给出遍历所有有序输入、输出差分对时，差分方程各个解数出现的确切次数。定理 8.7 给出了这个范围内的最大纤维大小。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Marco Calderini"
+        ],
+        "locator": "arXiv:2612.04615v1, Remark 8.10, and §10.1, Question (5), differential-spectrum clause.",
+        "path": "README.md",
+        "prior_credit": "Marco Calderini proved exact differential uniformity 4 for every odd m ≥ 3 in Theorem 8.7 and conjectured the exact spectrum in Remark 8.10. The cited fixed TrureTuring theorem proves all multiplicities in that range.",
+        "revision": "1173e070d51ff79aaecd3537da48a07d8c874e81",
+        "sha256": "d013556cbce7c70d748e32e1a0fed7d86ecebab261c7da5b8e9f9ef46ab725f0"
+      },
+      "state": "preparing",
+      "target_digest": "b87b02a96e67eb5b0d7ffe9ee70dfb1b5b5453e4cdea7397390ae24db611c96f"
+    }
+  }
 }
