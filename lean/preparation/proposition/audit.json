@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The lower endpoint m=3 is included. The hypotheses exclude m=1 and every even degree and impose no upper bound.",
+      "clause": "field-and-degree",
+      "conclusion": "Under these three premises, the universal binder leads to all four multiplicity conclusions for each admissible F and m.",
+      "definitions": "Field F supplies field operations and Fintype F gives the cardinality used for the paper’s q=2^m.",
+      "dependencies": "Finite fields of order 2^m have characteristic two and are unique up to isomorphism. Fintype and decidable equality supply enumerations and filters.",
+      "hypotheses": "Odd m, 3 ≤ m and Fintype.card F = 2 ^ m encode the full hypotheses in Remark 8.10.",
+      "nonvacuity": "A finite field of size 2^m exists for every such m, starting with the field of eight elements.",
+      "quantifiers": "For every field type F in the target universe and every natural degree m, the three hypotheses imply the spectrum formula.",
+      "scope_and_credit": "Calderini’s Remark 8.10 sets the range m≥3 odd for the coefficient-one spectrum in the first clause of Question (5).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is part of the input domain and f₁(0)=0. The paper’s x^(q−2) also gives zero here since q≥8.",
+      "clause": "inverse-plus-fifth",
+      "conclusion": "The Lean function gives the exact value of f₁ at every point used in the finite difference equation.",
+      "definitions": "The field inverse returns zero at zero, and the natural fifth power and field addition are the operations in x⁻¹+x⁵.",
+      "dependencies": "Field inversion and powering agree with the paper’s inverse monomial: a nonzero x satisfies x^(q−1)=1.",
+      "hypotheses": "The function definition requires a field. The spectrum statement applies this function in the binary fields of order 2^m with odd m≥3.",
+      "nonvacuity": "Every admissible field supplies zero and one along with its other inputs, and the formula defines a value at each point.",
+      "quantifiers": "The expression defines a value for every x:F and is evaluated in each field quantified by the target.",
+      "scope_and_credit": "The inverse convention is given in Section 1. Section 8.2 and Question (5) specify the fifth-power perturbation with coefficient one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The filter includes x=0, x=a and b=0. The input difference a is nonzero, so x=0 and x=a are distinct.",
+      "clause": "difference-fiber",
+      "conclusion": "calderiniFiberSize a b is the number of solutions to f₁(x+a)+f₁(x)=b, so testing equality to k gives exactly k solutions.",
+      "definitions": "The coercion a:Fˣ to F represents a nonzero input difference, and Finset.univ.filter.card counts the x satisfying the stated equation.",
+      "dependencies": "The fiber uses the already defined f₁. The field structure, finite enumeration and decidable equality support its filter and cardinality.",
+      "hypotheses": "The target’s field has order 2^m and hence characteristic two. Its fiber equality explicitly uses addition as in Section 1.",
+      "nonvacuity": "Since q≥8, the input difference 1 is available. For each a, every choice of x supplies an output b for some fiber.",
+      "quantifiers": "For each input difference a:Fˣ and each b:F, the filter visits all x:F and counts those with output difference b.",
+      "scope_and_credit": "Section 1 writes precisely this fiber equation inside the maximum defining δ. Remark 8.10 reuses it to count all fiber sizes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k=0 counts empty fibers. The domain includes b=0 and includes the entire nonzero range of a.",
+      "clause": "ordered-pair-multiplicity",
+      "conclusion": "This cardinality is ω_k itself, so each pair contributes once to the multiplicity determined by its exact fiber size.",
+      "definitions": "calderiniMultiplicity filters Fˣ × F by the equation calderiniFiberSize p.1 p.2 = k and counts the retained pairs.",
+      "dependencies": "The earlier fiber definition supplies the size tested by the filter, and the finite product enumeration counts distinct ordered pairs.",
+      "hypotheses": "F is a field of order q=2^m in the proposition, and Fˣ equals F with zero removed under coercion.",
+      "nonvacuity": "At m=3 there are seven possible input differences and eight possible output differences, giving 56 pairs classified by fiber size.",
+      "quantifiers": "For each natural k and field F, the product enumeration ranges over all ordered pairs of a nonzero input difference and any output difference.",
+      "scope_and_credit": "Remark 8.10 explicitly counts pairs in F_q^* × F_q. Its spectrum uses a global multiplicity across these pairs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m=3 the exponent is four and the formula gives 16. For every admissible m the natural subtraction in the exponent is exact.",
+      "clause": "omega-two",
+      "conclusion": "The first conjunction clause states exactly ω₂=2^(2m−2), with the same base and exponent as the displayed paper formula.",
+      "definitions": "calderiniMultiplicity F 2 counts the pairs with exactly two solutions. The exponent is the natural expression 2 * m - 2.",
+      "dependencies": "The equality uses the pair-multiplicity definition. Theorem 8.7 establishes the maximum, and the cited TrureTuring result supplies the exact count.",
+      "hypotheses": "The odd-degree hypothesis, m≥3 and the field size 2^m are inherited from the target’s universal premises.",
+      "nonvacuity": "The order-eight field supplies the first instance and the positive result 16 specifies a nonempty set of two-solution fibers.",
+      "quantifiers": "The equality holds for every admissible choice of m and F in the universal target and counts all pairs with fiber size two.",
+      "scope_and_credit": "Calderini states the formula and finite computations in Remark 8.10. The fixed TrureTuring theorem proves the count throughout the conjectured range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m=3 the factors are two and three, so ω₄=6. Both factors are positive for every m≥3.",
+      "clause": "omega-four",
+      "conclusion": "The displayed equality in Remark 8.10 and the second Lean conjunct have the same two factors and exact multiplicity.",
+      "definitions": "calderiniMultiplicity F 4 counts exactly four-solution fibers and uses the paper’s product of 2^(m−2) and 2^(m−1)−1.",
+      "dependencies": "The multiplicity counts fibers of size four. Theorem 8.7 establishes attainment of four, and the cited theorem specifies its frequency.",
+      "hypotheses": "This equality inherits Odd m, 3 ≤ m and the field cardinality equation. The coefficient of x⁵ is one in the common function.",
+      "nonvacuity": "The field of order eight realizes the premises, and this equality requires six distinct four-solution pairs in that case.",
+      "quantifiers": "For every odd m≥3 and every field F of size 2^m, the second conjunct counts pairs giving four solutions.",
+      "scope_and_credit": "Remark 8.10 states Calderini’s proposed four-solution multiplicity. The TrureTuring declaration establishes it for every allowed degree.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m=3 there are 56 pairs, so the stated companion multiplicities 16 and 6 leave 34 zero-solution pairs.",
+      "clause": "omega-zero",
+      "conclusion": "The third conjunct subtracts ω₂ and then ω₄ from (q−1)q, which gives the exact integer remainder since their sum is at most the total.",
+      "definitions": "The pair domain has (q−1)q elements. The Lean right-hand side uses 2^m for q and the same multiplicities for ω₂ and ω₄.",
+      "dependencies": "The identity uses the common pair count and the exhaustion of fiber sizes 0, 2 and 4. Disjointness ensures natural subtraction agrees with the paper arithmetic.",
+      "hypotheses": "The field card equation gives q=2^m. The two sets counted by ω₂ and ω₄ are disjoint subsets of the pair domain.",
+      "nonvacuity": "The order-eight field has a nonempty pair domain and this equality gives a positive count of empty fibers at the lower endpoint.",
+      "quantifiers": "For each admissible F and m, the third conjunct counts all ordered difference pairs whose fibers are empty.",
+      "scope_and_credit": "The displayed remainder formula is Calderini’s Remark 8.10. The pinned declaration proves this same equality as its third conjunct.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The explicitly listed sizes 0, 2 and 4 are governed by the preceding conjuncts. Values above four and positive odd values are covered here.",
+      "clause": "all-other-multiplicities",
+      "conclusion": "The final conjunct requires the absence of every fiber size outside {0,2,4}, as follows in the paper from parity and the uniformity bound.",
+      "definitions": "calderiniMultiplicity F k counts all ordered pairs of fiber size k. Equality to zero means that there are no such pairs.",
+      "dependencies": "Section 1’s pairing makes every fiber size even and Theorem 8.7 bounds each by four. The fixed result states the same zero multiplicities.",
+      "hypotheses": "Theorem 8.7 applies for odd m≥3. In characteristic two, the shift x ↦ x+a preserves each fiber and is a fixed-point-free involution for a≠0.",
+      "nonvacuity": "The domain already includes the field of eight elements and k=1, k=3 and k=5 all satisfy the inequalities and require zero multiplicity.",
+      "quantifiers": "For every natural k, the three inequalities exclude exactly 0, 2 and 4, for each field and degree admitted by the outer quantifier.",
+      "scope_and_credit": "This tail specifies the support of the spectrum requested by Calderini. The separate nonlinearity question concerns a different invariant.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c21d1890db1268424584d8c57ba2fb7c40bdad00460ad568bbc0beb65d049b5d",
+  "repository": "lean4human/L4H-20261209-152614-B3F6-CalderiniOddDegreeDifferentialSpectrum",
+  "reviewer_operation": "site-review-4KG95gDsB2Lt9yZdDVSnOc1cbwEur0Aam2K31y68bX8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README and target record the coefficient-one function, its extension at zero, the full domain of ordered difference pairs, and the exact fiber cardinality used in Remark 8.10 of arXiv:2612.04615v1. The source conjectures the formula for every odd m≥3, and the target quantifies over all fields of order 2^m in that range. Its three exact formulas match the display. Theorem 8.7 gives maximum fiber size four, and Section 1 pairs the solutions under x ↦ x+a for a≠0, accounting for the zero multiplicities outside {0,2,4}. Question (5) separately asks to determine nonlinearity. Its spectrum clause and the remark refer to this same complete target, with Calderini credited for the conjecture and TrureTuring for the pinned proof.",
+  "source_digest": "d013556cbce7c70d748e32e1a0fed7d86ecebab261c7da5b8e9f9ef46ab725f0",
+  "target_id": "proposition"
+}

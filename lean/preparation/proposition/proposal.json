@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $m\\ge 3$ be odd, let $q=2^m$, and let $F$ be any field of order $q$.",
+      "id": "field-and-degree",
+      "lean_fragment": "  ∀ (F : Type u) [Field F] [Fintype F] [DecidableEq F] (m : ℕ),\n    Odd m → 3 ≤ m → Fintype.card F = 2 ^ m →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "set $f(x)=x^{-1}+x^5$ with $0^{-1}=0$",
+      "id": "inverse-plus-fifth",
+      "lean_fragment": "def calderiniInversePlusFifth {F : Type u} [Field F] (x : F) : F :=\n  x⁻¹ + x ^ 5",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "exactly $k$ elements $x\\in F$ satisfy $f(x+\\alpha)+f(x)=\\beta$",
+      "id": "difference-fiber",
+      "lean_fragment": "def calderiniFiberSize {F : Type u} [Field F] [Fintype F] [DecidableEq F]\n    (a : Fˣ) (b : F) : ℕ :=\n  (Finset.univ.filter fun x =>\n    calderiniInversePlusFifth (x + (a : F)) + calderiniInversePlusFifth x = b).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $k\\ge 0$, let $\\omega_k$ count the ordered pairs $(\\alpha,\\beta)\\in F^\\times\\times F$ for which exactly $k$ elements $x\\in F$ satisfy $f(x+\\alpha)+f(x)=\\beta$.",
+      "id": "ordered-pair-multiplicity",
+      "lean_fragment": "def calderiniMultiplicity (F : Type u) [Field F] [Fintype F] [DecidableEq F]\n    (k : ℕ) : ℕ :=\n  (Finset.univ.filter fun p : Fˣ × F => calderiniFiberSize p.1 p.2 = k).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\omega_2=2^{2m-2}",
+      "id": "omega-two",
+      "lean_fragment": "    calderiniMultiplicity F 2 = 2 ^ (2 * m - 2) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\omega_4=2^{m-2}(2^{m-1}-1)",
+      "id": "omega-four",
+      "lean_fragment": "    calderiniMultiplicity F 4 = 2 ^ (m - 2) * (2 ^ (m - 1) - 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\omega_0=(q-1)q-\\omega_2-\\omega_4",
+      "id": "omega-zero",
+      "lean_fragment": "    calderiniMultiplicity F 0 = (2 ^ m - 1) * 2 ^ m -\n      calderiniMultiplicity F 2 - calderiniMultiplicity F 4 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every nonnegative integer $k\\notin\\{0,2,4\\}$, prove that $\\omega_k=0$.",
+      "id": "all-other-multiplicities",
+      "lean_fragment": "    ∀ k : ℕ, k ≠ 0 → k ≠ 2 → k ≠ 4 → calderiniMultiplicity F k = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1173e070d51ff79aaecd3537da48a07d8c874e81",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition formalizes the three multiplicity formulas and the vanishing of all other multiplicities for every binary field of odd degree at least three.",
+      "credit": "Marco Calderini conjectured the exact spectrum in Remark 8.10 and requested its proof in Question (5). His Theorem 8.7 proves exact differential uniformity four. The pinned TrureTuring result proves the exact spectrum.",
+      "motivation": "The differential spectrum gives the exact number of ordered differences for each solution count of the difference equation of inverse plus fifth power.",
+      "statement": "Prove that for every such $m$ and $F$ the differential spectrum satisfies\n\n$$\n\\omega_2=2^{2m-2},\\qquad\n\\omega_4=2^{m-2}(2^{m-1}-1),\\qquad\n\\omega_0=(q-1)q-\\omega_2-\\omega_4.\n$$\n\nFor every nonnegative integer $k\\notin\\{0,2,4\\}$, prove that $\\omega_k=0$.",
+      "title": "Calderini’s conjecture on the differential spectrum of inverse plus fifth power in odd degree"
+    },
+    "zh": {
+      "contribution": "冻结命题形式化了全部奇数扩张次数至少为三的二元有限域上三个指定计数及其余计数为零的完整公式。",
+      "credit": "Marco Calderini 在备注 8.10 提出精确差分谱猜想，并在第 10.1 节第 (5) 问要求证明。他在定理 8.7 证明差分均匀度恰为四。固定版本的 TrureTuring 声明证明了精确差分谱。",
+      "motivation": "差分谱给出逆函数加五次幂的差分方程在遍历有序差分对时，各种解数出现的确切次数。",
+      "statement": "证明对每个这样的 $m$ 和 $F$，差分谱满足\n\n$$\n\\omega_2=2^{2m-2},\\qquad\n\\omega_4=2^{m-2}(2^{m-1}-1),\\qquad\n\\omega_0=(q-1)q-\\omega_2-\\omega_4.\n$$\n\n并证明对每个满足 $k\\notin\\{0,2,4\\}$ 的非负整数 $k$，都有 $\\omega_k=0$。",
+      "title": "Calderini 关于奇数扩张次数下逆函数加五次幂差分谱的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-152614-B3F6-CalderiniOddDegreeDifferentialSpectrum",
+  "review_scope": {
+    "boundary_cases": "The domain begins at m=3 and contains every later odd degree. Zero is included for x and b and excluded for a. The count at k=0 concerns empty fibers.",
+    "correspondence": {
+      "conclusion": "The target asserts the exact multiplicities for 2, 4 and 0 and a zero multiplicity for each other nonnegative fiber size.",
+      "correspondence": "The paper’s finite field of order q is unique up to isomorphism. These maps preserve every operation, the allowed input differences and the cardinalities in the frozen definitions.",
+      "definitions": "Section 1 fixes the inverse at zero and the difference equation. Fˣ × F, calderiniFiberSize and calderiniMultiplicity express the ordered-pair sample space and the two counts.",
+      "hypotheses": "The target binds any finite field of cardinality q=2^m, with m natural, odd and at least three. Its typeclass instances implement the field and finite counting.",
+      "reviewer": "site-review-4KG95gDsB2Lt9yZdDVSnOc1cbwEur0Aam2K31y68bX8",
+      "scope": "The proposition covers the spectrum of the coefficient-one function f₁. The closing request in Question (5) to determine nonlinearity is a distinct subquestion.",
+      "source_statement": "Remark 8.10 of arXiv:2612.04615v1 gives three multiplicity formulas and conjectures them for every odd m≥3. The first request in Section 10.1 Question (5) asks for their proof."
+    },
+    "dependencies": "The target uses the specified Mathlib finite-field and field operations. Section 1 pairing and Theorem 8.7 justify the spectral support in the paper, and the fixed TrureTuring theorem gives all exact counts.",
+    "domains": "F is a field with 2^m elements, a ranges over Fˣ, b and x range over F, and m and k are natural numbers.",
+    "nonvacuity": "Finite fields of order 2^m exist for every admissible m, including eight elements at m=3. The difference pair domain has (2^m−1)2^m elements.",
+    "preparer": "site-publication-1173e070d51ff79aaecd3537da48a07d8c874e81",
+    "reviewer": "site-review-4KG95gDsB2Lt9yZdDVSnOc1cbwEur0Aam2K31y68bX8",
+    "source_sha256": "d013556cbce7c70d748e32e1a0fed7d86ecebab261c7da5b8e9f9ef46ab725f0",
+    "target_digest": "b87b02a96e67eb5b0d7ffe9ee70dfb1b5b5453e4cdea7397390ae24db611c96f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Marco Calderini"
+    ],
+    "locator": "arXiv:2612.04615v1, Remark 8.10, and §10.1, Question (5), differential-spectrum clause.",
+    "path": "README.md",
+    "prior_credit": "Marco Calderini proved exact differential uniformity 4 for every odd m ≥ 3 in Theorem 8.7 and conjectured the exact spectrum in Remark 8.10. The cited fixed TrureTuring theorem proves all multiplicities in that range.",
+    "revision": "1173e070d51ff79aaecd3537da48a07d8c874e81",
+    "sha256": "d013556cbce7c70d748e32e1a0fed7d86ecebab261c7da5b8e9f9ef46ab725f0"
+  },
+  "source_digest": "d013556cbce7c70d748e32e1a0fed7d86ecebab261c7da5b8e9f9ef46ab725f0",
+  "sources": {
+    "README.md": {
+      "sha256": "d013556cbce7c70d748e32e1a0fed7d86ecebab261c7da5b8e9f9ef46ab725f0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.CharP.CharAndCard\nimport Mathlib.FieldTheory.Finite.Basic\n\nuniverse u\n\n/-- The inverse plus fifth power, with the field convention that zero has inverse zero. -/\ndef calderiniInversePlusFifth {F : Type u} [Field F] (x : F) : F :=\n  x⁻¹ + x ^ 5\n\n/-- The number of inputs with input difference a and output difference b. -/\ndef calderiniFiberSize {F : Type u} [Field F] [Fintype F] [DecidableEq F]\n    (a : Fˣ) (b : F) : ℕ :=\n  (Finset.univ.filter fun x =>\n    calderiniInversePlusFifth (x + (a : F)) + calderiniInversePlusFifth x = b).card\n\n/-- The number of ordered difference pairs whose fiber has size k. -/\ndef calderiniMultiplicity (F : Type u) [Field F] [Fintype F] [DecidableEq F]\n    (k : ℕ) : ℕ :=\n  (Finset.univ.filter fun p : Fˣ × F => calderiniFiberSize p.1 p.2 = k).card\n\n/-- Calderini's differential-spectrum conjecture in Remark 8.10 and §10.1(5). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (F : Type u) [Field F] [Fintype F] [DecidableEq F] (m : ℕ),\n    Odd m → 3 ≤ m → Fintype.card F = 2 ^ m →\n    calderiniMultiplicity F 2 = 2 ^ (2 * m - 2) ∧\n    calderiniMultiplicity F 4 = 2 ^ (m - 2) * (2 ^ (m - 1) - 1) ∧\n    calderiniMultiplicity F 0 = (2 ^ m - 1) * 2 ^ m -\n      calderiniMultiplicity F 2 - calderiniMultiplicity F 4 ∧\n    ∀ k : ℕ, k ≠ 0 → k ≠ 2 → k ≠ 4 → calderiniMultiplicity F k = 0\n",
+    "state": "preparing",
+    "target_digest": "b87b02a96e67eb5b0d7ffe9ee70dfb1b5b5453e4cdea7397390ae24db611c96f"
+  },
+  "target_id": "proposition"
+}
